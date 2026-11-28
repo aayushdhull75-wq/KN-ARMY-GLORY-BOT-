@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KN ARMY Glory Manager</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: gold; }
+.card {
+  background: #242424;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+input {
+  padding: 12px;
+  margin: 8px;
+  width: 85%;
+}
+button {
+  background: gold;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>KN ARMY</h1>
+<h3>GLORY MANAGER</h3>
+
+<div class="card">
+<h2>Guild Glory</h2>
+<h1 id="glory">0</h1>
+</div>
+
+<div class="card">
+<h3>Register Player</h3>
+<input id="name" placeholder="Player Name">
+<input id="uid" placeholder="Free Fire UID">
+<button onclick="addPlayer()">ADD PLAYER</button>
+</div>
+
+<div class="card">
+<h3>Squad Members</h3>
+<div id="players">No players yet</div>
+</div>
+
+<script>
+let players = [];
+
+function addPlayer() {
+  const name = document.getElementById("name").value.trim();
+  const uid = document.getElementById("uid").value.trim();
+
+  if (!name || !uid) {
+    alert("Enter player name and UID");
+    return;
+  }
+
+  if (players.some(p => p.uid === uid)) {
+    alert("This UID is already registered");
+    return;
+  }
+
+  players.push({name, uid, glory: 0});
+
+  document.getElementById("name").value = "";
+  document.getElementById("uid").value = "";
+
+  showPlayers();
+}
+
+function showPlayers() {
+  document.getElementById("players").innerHTML =
+    players.map((p, i) =>
+      `<p>${i+1}. ${p.name} — ${p.glory} Glory</p>`
+    ).join("");
+
+  document.getElementById("glory").textContent =
+    players.reduce((total, p) => total + p.glory, 0);
+}
+</script>
+
+</body>
+</html>
